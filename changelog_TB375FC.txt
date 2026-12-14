@@ -1,4 +1,140 @@
 DerpFest v17 - TB375FC - Community Stable
+2026-12-14
+
+== 中文 ==
+
+[修复]
+- 修复杜比音量均衡器错误叠加处理音量的问题：此前会造成语音与
+  音乐交替的嘈杂片段出现音量忽大忽小的问题（感谢酷安用户 
+  XiaohuiHsu、维克兰特 反馈）
+- 修复无 DAC 的 USB-C 转 3.5mm 转接头无声的问题（感谢酷安用户
+  XiaohuiHsu 反馈）。这类被动转接头没有 DAC，系统改为从输入开关事件
+  识别耳机插入。
+- 修复有线耳机最低音量过响的问题（感谢酷安用户 Roxy2222、
+  遇到困难立马睡觉 反馈）。
+- 音量步数从 15 档增加到 20 档，调节更细；媒体音量曲线已对齐原厂
+  ZUXOS 的增益表，最低档从约 -53 dB 降至 -62/-60/-54 dB。
+- 修复重启或切换语言后时区被错误还原，自动识别地区出错的问题
+  （感谢俄罗斯克拉斯诺亚尔斯克用户 Алексей 反馈）。
+- 修复联发科 Codec2 初始化时读取设备信息被 SELinux 拒绝的问题。
+- 修复状态栏布局漂移：高度由 28dp 提高到 32dp，下拉快捷设置顶部的时间、
+  日期与状态图标不再贴边；状态栏左侧时钟向右内缩 16dp，与下拉页面
+  的时钟对齐（感谢酷安用户 果然如此优秀 反馈状态栏贴边与时钟靠左）。
+- 修复下拉页时钟与日期基线不对齐的问题：中文日期字体行高较大时，
+  日期此前比时钟低约 2px，现在按基线对齐。
+- 修复手写笔休眠或蓝牙关闭后恢复 144Hz、导致书写无反应的问题：
+  120Hz 上限改为在联想手写笔保持配对期间全程生效，断开配对后解除。
+
+[新功能]
+- 手写笔按键手势映射：单击截图、双击返回、长按最近任务。
+- 杜比音量均衡器改为可选开关（默认关闭）。在杜比模式卡片下开启
+  后生效，耳机通道不受影响。
+- 平板专属应用可设置单个应用的宽高比：在「设置 -> 应用」中为竖屏
+  应用开启全屏显示，避免横屏下被锁成窄竖屏框、显示手机布局。可为
+  不符合平板兼容性的应用设置强制全屏。
+
+[兼容性]
+- 音量步数从 15 档增加到 20 档，调节更细。
+- 人脸解锁改为软件级别而非硬件级别：修复使用人脸解锁绑定生物识别
+  的密钥库操作失败的问题（例如 Bitwarden 报错）；这类操作此前把
+  人脸当作强生物识别使用。
+- 默认不再伪造 Play Integrity 认证属性与密钥箱，用户主动开启后才
+  生效；此前存量伪造数据的清理方式见设备树说明。
+- 媒体解码与充电旁路供电继续保留上游支持：GED KPI 帧时间戳跟随、
+  GameSpace 游戏旁路供电均改用上游 DerpFest 实现。
+
+[系统底层]
+- 内核更新至 GKI android14-6.1-2026-12_r1（Google build 17087230，
+  6.1.182）：刷新 system_dlkm / vendor_dlkm 模块（含 cdc_acm USB
+  别名），设备专用模块与加载列表不变；boot 安全补丁级别提升至
+  2026-12-05。注意：KeyMint 会随之升级密钥，安装本版后无法降级回
+  boot 安全补丁 2026-09-05 的版本，否则需要清除数据。
+- Android 安全补丁级别更新至 2026-12-01；上游 DerpFest 17 同步更新
+  至 2026-12-14 时的最新状态。
+
+== English ==
+
+[Fixes]
+- Fixed the Dolby volume equalizer incorrectly stacking processed volume:
+  speech and music segments alternated loudly with fluctuating volume
+  (thanks to Coolapk users XiaohuiHsu and 维克兰特 for the reports).
+- Fixed no sound on passive USB-C to 3.5mm adapters without a DAC
+  (thanks to Coolapk user XiaohuiHsu for the report). Such adapters have
+  no DAC, so the system now detects insertion from input switch events.
+- Fixed wired earphones being too loud at the lowest volume step
+  (thanks to Coolapk users Roxy2222 and 遇到困难立马睡觉 for the reports).
+- Volume steps increased from 15 to 20 for finer adjustment; the media
+  volume curve now matches the stock ZUXOS gain table, with the lowest
+  step dropping from about -53 dB to -62/-60/-54 dB.
+- Fixed the timezone being wrongly restored and region auto-detection
+  failing after a reboot or language switch (thanks to user Алексей
+  from Krasnoyarsk, Russia for the report).
+- Fixed MediaTek Codec2 initialization being denied by SELinux when
+  reading device information.
+- Fixed status bar layout drift: height raised from 28dp to 32dp, so
+  the time, date and status icons at the top of the pulled-down quick
+  settings no longer sit against the edge; the left-side clock is
+  inset 16dp to the right, aligning with the clock on the pull-down
+  page (thanks to Coolapk user 果然如此优秀 for reporting the edge
+  hugging and left-aligned clock).
+- Fixed the clock and date baselines being misaligned on the
+  pull-down page: with the taller Chinese date font line height, the
+  date previously sat about 2px below the clock; they now align on
+  the baseline.
+- Fixed writing becoming unresponsive after stylus sleep or Bluetooth
+  off restored 144Hz: the 120Hz cap now stays in effect for as long
+  as the Lenovo stylus remains paired, and is lifted once unpaired.
+
+[New Features]
+- Stylus button gesture mapping: single click for screenshot, double
+  click for back, long press for recents.
+- The Dolby volume equalizer is now an optional switch (off by
+  default). It takes effect when enabled under the Dolby mode card;
+  the headphone channel is unaffected.
+- Individual apps can have their aspect ratio set: enable full screen
+  for portrait apps under Settings -> Apps to avoid being locked into
+  a narrow portrait frame with a phone layout in landscape. Apps that
+  are not tablet-compatible can be forced to full screen.
+
+[Compatibility]
+- Volume steps increased from 15 to 20 for finer adjustment.
+- Face unlock is now software-level rather than hardware-level: fixes
+  keystore operations failing when biometrics are bound to face
+  unlock (for example errors in Bitwarden); such operations previously
+  treated face unlock as a strong biometric.
+- Play Integrity attestation properties and key boxes are no longer
+  faked by default; they take effect only after the user enables them
+  manually. For how to clean up previously faked data, see the device
+  tree notes.
+- Media decoding and bypass charging keep their upstream support:
+  GED KPI frame timestamp tracking and GameSpace bypass charging now
+  both use the upstream DerpFest implementations.
+
+[Platform]
+- Kernel updated to GKI android14-6.1-2026-12_r1 (Google build
+  17087230, 6.1.182): system_dlkm / vendor_dlkm modules refreshed
+  (including the cdc_acm USB alias), device-specific modules and the
+  load list unchanged; boot security patch level raised to
+  2026-12-05. Note: KeyMint will rotate its keys accordingly, so
+  after installing this build you cannot downgrade to one with boot
+  security patch 2026-09-05 without wiping data.
+- Android security patch level updated to 2026-12-01; upstream
+  DerpFest 17 synced to its latest state as of 2026-12-14.
+
+Package: DerpFest-v17-20261214-TB375FC-Community-Stable.zip
+Build timestamp: 1797208139 (2026-12-14 00:28:59 UTC)
+Android 17 (SDK 37), Android security patch level: 2026-12-01.
+SHA-256: 302a23c75e957f22b4f8e909d4db790662afc905bb9f9c001ebee7895c18e8f3
+Sources: device 3e9ac19, vendor ac92488, frameworks/base faa093b.
+Provenance: successful user build 20261214T001340Z, pinned manifest.xml.
+
+This is a Community build maintained by etnperlong, not an official
+DerpFest release. The upgrade from 20261108 has not been tested as an OTA
+path.
+
+----------------------------------------------------------------------
+
+DerpFest v17 - TB375FC - Community Stable
 2026-11-08
 
 == 中文 ==
